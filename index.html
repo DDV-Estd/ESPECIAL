@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Lugar Especial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFF9FA;
+      --surface: #FFFFFF;
+      --surface-soft: #FDF3F5;
+      --border: #F2D6DC;
+      --text: #4A353D;
+      --text-soft: #7D626C;
+      --baby-pink: #F4C2C2;
+      --baby-pink-hover: #E8ABAB;
+      --baby-pink-deep: #B86B77;
+      --baby-pink-soft: #FCE8EC;
+
+      /* Estados de actividades */
+      --mint-bg: #DFF7F3;
+      --mint-border: #63D2C3;
+      --mint-text: #1B6B60;
+
+      --coral-bg: #FFD6DF;
+      --coral-border: #FF8FA3;
+      --coral-text: #9E3B50;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Barra superior */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--baby-pink-deep);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+    .btn-logout {
+      background: var(--baby-pink-soft);
+      color: var(--baby-pink-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem 3rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      flex: 1;
+    }
+
+    /* Pantalla de acceso */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 249, 250, 0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1rem;
+    }
+    .lock-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 390px;
+      display: grid;
+      gap: 0.9rem;
+      box-shadow: 0 14px 34px rgba(244, 194, 194, 0.28);
+    }
+    .lock-card h2 { font-size: 1.35rem; color: var(--text); font-weight: 700; }
+    .lock-card p { color: var(--text-soft); font-size: 0.9rem; }
+    .lock-card label { font-size: 0.82rem; font-weight: 700; color: var(--text-soft); margin-bottom: -0.45rem; }
+
+    /* Campo contraseña con ojo */
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .pass-wrap input {
+      width: 100%;
+      padding-right: 2.75rem;
+    }
+    .eye-btn {
+      position: absolute;
+      right: 0.65rem;
+      background: transparent;
+      border: none;
+      color: var(--text-soft);
+      cursor: pointer;
+      padding: 0.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .eye-btn:hover {
+      color: var(--baby-pink-deep);
+      background: var(--baby-pink-soft);
+    }
+
+    /* Banner principal */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--baby-pink);
+      border-radius: 18px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 6px 20px rgba(184, 107, 119, 0.07);
+    }
+    .hero h1 { font-size: 1.6rem; font-weight: 700; color: var(--text); }
+    .hero p { color: var(--text-soft); font-size: 0.92rem; margin-top: 0.25rem; font-weight: 600; }
+
+    .days-box {
+      position: relative;
+      background: var(--baby-pink-soft);
+      border: 1.5px solid var(--baby-pink);
+      border-radius: 14px;
+      padding: 0.8rem 1.2rem;
+      text-align: right;
+    }
+    .days-top {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+    .hug-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFD6E2;
+      border: 1.5px solid var(--baby-pink-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      overflow: visible;
+      animation: hugAura 2.2s infinite ease-in-out;
+      transition: transform 0.18s ease;
+    }
+    .hug-btn:hover {
+      transform: scale(1.08);
+    }
+    .hug-btn svg {
+      width: 42px;
+      height: 32px;
+      display: block;
+    }
+    @keyframes hugAura {
+      0% {
+        box-shadow: 0 0 0 0 rgba(244, 194, 194, 0.9), 0 0 12px rgba(184, 107, 119, 0.3);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(244, 194, 194, 0), 0 0 18px rgba(184, 107, 119, 0.5);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(244, 194, 194, 0), 0 0 12px rgba(184, 107, 119, 0.3);
+      }
+    }
+    .hug-msg {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: var(--baby-pink-deep);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(184, 107, 119, 0.35);
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .hug-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .days-box .num { font-size: 1.6rem; font-weight: 700; color: var(--baby-pink-deep); display: block; }
+    .days-box .lbl { font-size: 0.76rem; color: var(--text-soft); font-weight: 600; }
+
+    /* Pestañas con tamaño fijo y consistente */
+    .tabs {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-soft);
+      border: 1.5px solid var(--border);
+      height: 44px;
+      min-width: 165px;
+      padding: 0 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--baby-pink-deep);
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--baby-pink);
+      color: var(--text);
+      border-color: var(--baby-pink-hover);
+    }
+
+    /* Paneles y formularios */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: 0 4px 16px rgba(184, 107, 119, 0.05);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .panel-title { font-size: 1.12rem; font-weight: 700; color: var(--text); }
+    .row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+
+    input, select, button {
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--baby-pink-deep);
+    }
+    input[type="text"], input[type="password"] { flex: 1.8; min-width: 240px; }
+    #pEstadoInicial { max-width: 155px; }
+
+    button.primary {
+      background: var(--baby-pink);
+      color: var(--text);
+      border: 1.5px solid var(--baby-pink-hover);
+      font-weight: 700;
+      cursor: pointer;
+      height: 43px;
+      padding: 0 1.25rem;
+      transition: background 0.15s ease;
+    }
+    button.primary:hover { background: var(--baby-pink-hover); }
+
+    button.small-btn {
+      padding: 0.38rem 0.75rem;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+    }
+    button.small-btn:hover {
+      background: var(--baby-pink-soft);
+      border-color: var(--baby-pink-deep);
+    }
+    button.approve-btn {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      border-color: var(--mint-border);
+    }
+    button.approve-btn.done {
+      background: var(--coral-bg);
+      color: var(--coral-text);
+      border-color: var(--coral-border);
+    }
+    button.del-req-btn {
+      background: #FFF1F3;
+      color: var(--coral-text);
+      border-color: var(--coral-border);
+    }
+    button.del-req-btn.waiting {
+      background: linear-gradient(90deg, var(--mint-bg) 50%, var(--coral-bg) 50%);
+      border-color: var(--baby-pink-deep);
+    }
+
+    /* Listas y tarjetas de estado */
+    .list { display: grid; gap: 0.7rem; }
+
+    .plan-card {
+      border-radius: 14px;
+      padding: 0.9rem 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border: 1.5px solid var(--mint-border);
+      transition: all 0.2s ease;
+    }
+    /* 0 aprobaciones: Turquesa Menta */
+    .plan-card.state-pending {
+      background: var(--mint-bg);
+      border-color: var(--mint-border);
+    }
+    /* 1 aprobación: Mitad Turquesa Menta / Mitad Rosa Coral */
+    .plan-card.state-half {
+      background: linear-gradient(90deg, var(--mint-bg) 50%, var(--coral-bg) 50%);
+      border-color: var(--baby-pink-deep);
+    }
+
+    .plan-info { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; min-width: 210px; }
+    .plan-title { font-weight: 700; font-size: 0.98rem; color: var(--text); }
+    .plan-meta { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .plan-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text);
+      border: 1px solid rgba(74, 53, 61, 0.12);
+    }
+
+    /* Acordeón de Momentos Vividos */
+    .moment-item {
+      border: 1.5px solid var(--coral-border);
+      background: var(--surface);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .moment-header {
+      background: var(--coral-bg);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .moment-header:hover {
+      filter: brightness(0.98);
+    }
+    .moment-header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .moment-body {
+      display: none;
+      padding: 1.1rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .moment-body.open {
+      display: block;
+    }
+
+    .upload-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding: 0.8rem;
+      background: var(--surface-soft);
+      border-radius: 12px;
+      border: 1px dashed var(--baby-pink-deep);
+    }
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--baby-pink);
+      color: var(--text);
+      border: 1px solid var(--baby-pink-hover);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .file-label.cam {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      border-color: var(--mint-border);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.85rem;
+    }
+    .media-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .media-card img, .media-card video {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+      background: #F8E8EC;
+    }
+    .media-cap {
+      padding: 0.55rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .media-del-box {
+      padding: 0 0.75rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    /* Notas */
+    .note-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Modal de edición */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 53, 61, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 1rem;
+    }
+    .modal-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 440px;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    footer {
+      background: var(--baby-pink);
+      color: var(--text);
+      padding: 1rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-top: 1px solid var(--baby-pink-hover);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--baby-pink);
+      color: var(--text);
+      border: 1.5px solid var(--baby-pink-deep);
+      padding: 0.65rem 1.05rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: none;
+      z-index: 10001;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- ACCESO PRIVADO (GUAPA / GUAPO) -->
+  <div id="lockScreen">
+    <form class="lock-card" onsubmit="handleUnlock(event)">
+      <div class="brand">♥ Nuestro Lugar Especial</div>
+      <h2>Bienvenidos</h2>
+      <p>Elige quién entra hoy e ingresa tu contraseña.</p>
+      <label for="userSelect">Usuario</label>
+      <select id="userSelect" required>
+        <option value="Guapa">Guapa</option>
+        <option value="Guapo">Guapo</option>
+      </select>
+      <label for="lockPass">Contraseña</label>
+      <div class="pass-wrap">
+        <input type="password" id="lockPass" placeholder="Ingresa tu contraseña..." required autofocus />
+        <button type="button" class="eye-btn" onclick="togglePassVisibility()" title="Ver u ocultar contraseña" aria-label="Ver u ocultar contraseña">
+          <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+      <button type="submit" class="primary">Entrar a nuestro lugar</button>
+      <div id="lockErr" style="color:var(--baby-pink-deep);font-size:0.84rem;font-weight:700;"></div>
+    </form>
+  </div>
+
+  <!-- MODAL EDITAR ACTIVIDAD PENDIENTE -->
+  <div class="modal-bg" id="editModal">
+    <div class="modal-box">
+      <h3 style="font-size:1.15rem;">Editar plan pendiente</h3>
+      <input type="hidden" id="editId" />
+      <input type="text" id="editDetalle" placeholder="Detalle de la actividad..." />
+      <input type="date" id="editFecha" />
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+        <button class="small-btn" onclick="closeEditModal()">Cancelar</button>
+        <button class="primary" onclick="saveEditPlan()">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Guardado</div>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">♥ Nuestro Lugar Especial</div>
+      <div class="user-chip">
+        <span>Sesión: <strong id="currentUserLabel">-</strong></span>
+        <button class="btn-logout" onclick="logout()">Salir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Nuestro Lugar Especial</h1>
+        <p>Un lugar especial solo para nosotros • Fechas, planes y recuerdos</p>
+      </div>
+      <div class="days-box">
+        <div class="hug-msg" id="hugMsg">Siempre juntos ♥</div>
+        <div class="days-top">
+          <button type="button" class="hug-btn" onclick="showAlwaysTogether()" title="Tócame">
+            <svg viewBox="0 0 120 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 104 C20 78 12 48 28 30 C40 17 55 24 60 35 C65 24 80 17 92 30 C108 48 100 78 60 104 Z"
+                    fill="#FFF0F5" stroke="#4A2C6D" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M30 46 C30 28 52 24 62 38 L58 64 L32 62 Z" fill="#4A4E69" stroke="#4A2C6D" stroke-width="3.5"/>
+              <path d="M34 45 C34 35 50 33 56 44 L54 66 C44 68 35 62 34 45 Z" fill="#FFE3B3" stroke="#4A2C6D" stroke-width="3.5"/>
+              <path d="M44 47 Q48 44 52 47" fill="none" stroke="#4A2C6D" stroke-width="3" stroke-linecap="round"/>
+              <path d="M44 55 Q49 59 54 55" fill="none" stroke="#4A2C6D" stroke-width="3" stroke-linecap="round"/>
+              <path d="M35 66 L58 66 L68 92 L40 90 Z" fill="#4A6FA5" stroke="#4A2C6D" stroke-width="3.5"/>
+              <path d="M62 42 C72 26 96 28 96 54 C96 68 88 76 76 74 L60 66 Z" fill="#E05A47" stroke="#4A2C6D" stroke-width="3.5"/>
+              <path d="M84 46 C84 37 68 37 63 48 L65 68 C74 70 83 63 84 46 Z" fill="#FFF0C2" stroke="#4A2C6D" stroke-width="3.5"/>
+              <path d="M67 49 Q71 46 75 49" fill="none" stroke="#4A2C6D" stroke-width="3" stroke-linecap="round"/>
+              <path d="M66 57 Q71 61 76 57" fill="none" stroke="#4A2C6D" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="65" cy="54" r="3" fill="#FF9EBB" opacity="0.85"/>
+              <path d="M84 62 C92 64 94 73 86 76 L50 78 C43 78 42 68 49 67 Z" fill="#FFF0C2" stroke="#4A2C6D" stroke-width="3.5"/>
+              <path d="M74 61 C83 61 88 66 87 75 L73 75 Z" fill="#F4A4C0" stroke="#4A2C6D" stroke-width="3.5"/>
+              <circle cx="43" cy="72" r="5.5" fill="#FFE3B3" stroke="#4A2C6D" stroke-width="3"/>
+            </svg>
+          </button>
+          <span class="num mono" id="daysCounter">0 días</span>
+        </div>
+        <span class="lbl">juntos desde <span class="mono">05/06/2026</span></span>
+      </div>
+    </section>
+
+    <!-- BOTONES DE NAVEGACIÓN -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="fechas" onclick="switchTab('fechas', this)">Fechas y planes</button>
+      <button class="tab-btn" data-tab="momentos" onclick="switchTab('momentos', this)">Momentos vividos</button>
+      <button class="tab-btn" data-tab="notas" onclick="switchTab('notas', this)">Nuestras cosas</button>
+    </div>
+
+    <!-- 1. FECHAS Y PLANES (SOLO PENDIENTES O EN PROCESO DE APROBACIÓN) -->
+    <section class="panel tab-sec" id="sec-fechas">
+      <div class="panel-head">
+        <div class="panel-title">Fechas y planes</div>
+        <span class="badge mono" id="planesCount">0</span>
+      </div>
+      <div class="row">
+        <input type="text" id="pDetalle" placeholder="Detalla la actividad o plan juntos..." />
+        <input type="date" id="pFecha" title="Fecha opcional" />
+        <select id="pEstadoInicial">
+          <option value="Pendiente">Pendiente</option>
+          <option value="Cumplida">Cumplida</option>
+        </select>
+        <button class="primary" onclick="addPlan()">Agregar</button>
+      </div>
+      <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:0.9rem;font-weight:600;">
+        * La fecha es opcional.
+      </div>
+      <div class="list" id="planesList"></div>
+    </section>
+
+    <!-- 2. MOMENTOS VIVIDOS (SOLO ACTIVIDADES CUMPLIDAS EN ACORDEÓN) -->
+    <section class="panel tab-sec hidden" id="sec-momentos">
+      <div class="panel-head">
+        <div class="panel-title">Momentos vividos</div>
+        <span class="badge mono" id="momentosCount">0</span>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-soft);margin-bottom:1rem;font-weight:600;">
+        Toca cualquier actividad cumplida para desplegar sus fotos y videos o capturar uno nuevo.
+      </p>
+      <div class="list" id="momentosList"></div>
+    </section>
+
+    <!-- 3. NUESTRAS COSAS -->
+    <section class="panel tab-sec hidden" id="sec-notas">
+      <div class="panel-head">
+        <div class="panel-title">Nuestras cosas y apuntes</div>
+        <span class="badge mono" id="notasCount">0</span>
+      </div>
+      <div class="row">
+        <input type="text" id="nTexto" placeholder="Escribe un apunte, detalle, canción o recuerdo..." />
+        <button class="primary" onclick="addNota()">Apuntar</button>
+      </div>
+      <div class="list" id="notasList"></div>
+    </section>
+  </div>
+
+  <footer>
+    Nuestro Lugar Especial • Un lugar especial solo para nosotros
+  </footer>
+
+  <script>
+    const CREDENTIALS = {
+      "Guapa": "Tequieromucho",
+      "Guapo": "Chikiguapo"
+    };
+
+    const API = "https://script.google.com/macros/s/AKfycbxvxFfhwgXkx5ViwiO_5NT8YYXI0d4R6eyGKxhQg8y-9a5wvYKAj1yzR618EaxOLUDd/exec";
+    const CLOUD = "xcbhawny";
+    const PRESET = "Lugar_Especial";
+    const STORE_KEY = "nuestro_lugar_especial_v9";
+    const PROTECTED_ID = "p-1";
+
+    let currentUser = sessionStorage.getItem("nle_user") || "";
+    let openMoments = {};
+    let isSyncingPost = false;
+    let lastLocalWrite = 0;
+
+    const nowInit = Date.now();
+    let db = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
+      updatedAt: nowInit,
+      deletedIds: {},
+      planes: [
+        {
+          id: PROTECTED_ID,
+          detalle: "Nuestro comienzo",
+          fecha: "2026-06-05",
+          aprobadoGuapa: true,
+          aprobadoGuapo: true,
+          delGuapa: false,
+          delGuapo: false,
+          creadoPor: "Guapo",
+          updatedAt: nowInit,
+          media: []
+        }
+      ],
+      notas: [
+        { id: "n-1", texto: "Guardar aquí nuestras ideas, fechas y recuerdos", autor: "Guapa", updatedAt: nowInit }
+      ]
+    };
+
+    if (!db.deletedIds) db.deletedIds = {};
+
+    function isProtectedPlan(p) {
+      return p.id === PROTECTED_ID || (p.detalle || "").trim().toLowerCase() === "nuestro comienzo";
+    }
+
+    function isCumplida(p) {
+      return Boolean(p.aprobadoGuapa && p.aprobadoGuapo);
+    }
+
+    function canDeletePlan(p) {
+      return !isCumplida(p) && !isProtectedPlan(p);
+    }
+
+    function mergeListLocal(existingList = [], incomingList = [], deletedMap = {}) {
+      const map = new Map();
+      for (const item of existingList) {
+        if (item && item.id && !deletedMap[item.id]) {
+          map.set(item.id, { ...item, updatedAt: item.updatedAt || 0 });
+        }
+      }
+      for (const item of incomingList) {
+        if (!item || !item.id || deletedMap[item.id]) continue;
+        const prev = map.get(item.id);
+        const incTime = item.updatedAt || 0;
+        const prevTime = prev ? (prev.updatedAt || 0) : -1;
+        if (!prev || incTime >= prevTime) {
+          if (prev && Array.isArray(prev.media) && Array.isArray(item.media)) {
+            const mMap = new Map();
+            for (const m of prev.media) if (m && m.id && !deletedMap[m.id]) mMap.set(m.id, m);
+            for (const m of item.media) if (m && m.id && !deletedMap[m.id]) mMap.set(m.id, m);
+            item.media = Array.from(mMap.values());
+          }
+          map.set(item.id, { ...item, updatedAt: incTime || Date.now() });
+        }
+      }
+      return Array.from(map.values());
+    }
+
+    function mergeStateLocal(localState, remoteState) {
+      const mergedDeleted = { ...(remoteState.deletedIds || {}), ...(localState.deletedIds || {}) };
+      delete mergedDeleted[PROTECTED_ID];
+      return {
+        updatedAt: Math.max(localState.updatedAt || 0, remoteState.updatedAt || 0, Date.now()),
+        deletedIds: mergedDeleted,
+        planes: mergeListLocal(localState.planes, remoteState.planes, mergedDeleted),
+        notas: mergeListLocal(localState.notas, remoteState.notas, mergedDeleted)
+      };
+    }
+
+    function togglePassVisibility() {
+      const inp = document.getElementById("lockPass");
+      const icon = document.getElementById("eyeIcon");
+      if (inp.type === "password") {
+        inp.type = "text";
+        icon.innerHTML = `
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+        `;
+      } else {
+        inp.type = "password";
+        icon.innerHTML = `
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        `;
+      }
+    }
+
+    function showAlwaysTogether() {
+      const msg = document.getElementById("hugMsg");
+      msg.classList.add("show");
+      clearTimeout(window._hugTimer);
+      window._hugTimer = setTimeout(() => msg.classList.remove("show"), 2600);
+    }
+
+    function handleUnlock(e) {
+      e.preventDefault();
+      const user = document.getElementById("userSelect").value;
+      const pass = document.getElementById("lockPass").value;
+      if (CREDENTIALS[user] === pass) {
+        currentUser = user;
+        sessionStorage.setItem("nle_user", user);
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("currentUserLabel").textContent = user;
+        render();
+        syncRemote();
+      } else {
+        document.getElementById("lockErr").textContent = "Contraseña incorrecta para " + user + ".";
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("nle_user");
+      currentUser = "";
+      const inp = document.getElementById("lockPass");
+      inp.value = "";
+      inp.type = "password";
+      document.getElementById("lockErr").textContent = "";
+      document.getElementById("lockScreen").classList.remove("hidden");
+    }
+
+    if (currentUser && CREDENTIALS[currentUser]) {
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("currentUserLabel").textContent = currentUser;
+    }
+
+    function notify(msg = "Guardado en tiempo real") {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.style.display = "none", 2000);
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".tab-sec").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById("sec-" + tab).classList.remove("hidden");
+    }
+
+    async function persist(action = "sync", payload = null) {
+      const stamp = Date.now();
+      db.updatedAt = stamp;
+      lastLocalWrite = stamp;
+      localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      render();
+      notify("Guardando...");
+
+      if (API) {
+        isSyncingPost = true;
+        try {
+          const res = await fetch(API, {
+            method: "POST",
+            body: JSON.stringify({ action, data: payload, state: db })
+          });
+          const respJson = await res.json().catch(() => null);
+          if (respJson && respJson.state) {
+            db = mergeStateLocal(db, respJson.state);
+            localStorage.setItem(STORE_KEY, JSON.stringify(db));
+            render();
+          }
+          notify("Guardado en tiempo real");
+        } catch (err) {
+          console.error(err);
+          notify("Guardado local (sin conexión)");
+        } finally {
+          isSyncingPost = false;
+        }
+      } else {
+        notify("Guardado en tiempo real");
+      }
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORE_KEY && e.newValue) {
+        const incoming = JSON.parse(e.newValue);
+        db = mergeStateLocal(db, incoming);
+        render();
+      }
+    });
+
+    async function syncRemote() {
+      if (!API || isSyncingPost) return;
+      if (Date.now() - lastLocalWrite < 2500) return;
+
+      try {
+        const res = await fetch(API + "?t=" + Date.now());
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.planes) && Array.isArray(remote.notas)) {
+          db = mergeStateLocal(db, remote);
+          localStorage.setItem(STORE_KEY, JSON.stringify(db));
+          render();
+        }
+      } catch (_) {}
+    }
+
+    function calcDays() {
+      const d0 = new Date("2026-06-05T00:00:00");
+      const diff = Math.floor((new Date() - d0) / 86400000);
+      document.getElementById("daysCounter").textContent = `${Math.max(0, diff)} días`;
+    }
+
+    function addPlan() {
+      const detalle = document.getElementById("pDetalle").value.trim();
+      const fecha = document.getElementById("pFecha").value;
+      const estadoIni = document.getElementById("pEstadoInicial").value;
+      if (!detalle) return;
+
+      const ts = Date.now();
+      const nuevo = {
+        id: "p-" + ts,
+        detalle,
+        fecha: fecha || "",
+        aprobadoGuapa: estadoIni === "Cumplida" && currentUser === "Guapa",
+        aprobadoGuapo: estadoIni === "Cumplida" && currentUser === "Guapo",
+        delGuapa: false,
+        delGuapo: false,
+        creadoPor: currentUser,
+        updatedAt: ts,
+        media: []
+      };
+
+      db.planes.unshift(nuevo);
+      document.getElementById("pDetalle").value = "";
+      document.getElementById("pFecha").value = "";
+      document.getElementById("pEstadoInicial").value = "Pendiente";
+      persist("add_plan", nuevo);
+    }
+
+    function toggleApprove(id) {
+      const p = db.planes.find(x => x.id === id);
+      if (!p || isCumplida(p)) return;
+
+      if (currentUser === "Guapa") p.aprobadoGuapa = !p.aprobadoGuapa;
+      if (currentUser === "Guapo") p.aprobadoGuapo = !p.aprobadoGuapo;
+      p.updatedAt = Date.now();
+
+      persist("approve_plan", { id, user: currentUser });
+    }
+
+    function requestDeletePlan(id, ev) {
+      if (ev) ev.stopPropagation();
+      const p = db.planes.find(x => x.id === id);
+      if (!p || !canDeletePlan(p)) return;
+
+      if (currentUser === "Guapa") p.delGuapa = !p.delGuapa;
+      if (currentUser === "Guapo") p.delGuapo = !p.delGuapo;
+      p.updatedAt = Date.now();
+
+      if (p.delGuapa && p.delGuapo) {
+        db.deletedIds[id] = Date.now();
+        db.planes = db.planes.filter(x => x.id !== id);
+        persist("delete_plan", { id });
+      } else {
+        persist("approve_delete_plan", { id, user: currentUser });
+      }
+    }
+
+    function openEditModal(id) {
+      const p = db.planes.find(x => x.id === id);
+      if (!p || isCumplida(p)) return;
+      document.getElementById("editId").value = p.id;
+      document.getElementById("editDetalle").value = p.detalle;
+      document.getElementById("editFecha").value = p.fecha || "";
+      document.getElementById("editModal").style.display = "flex";
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").style.display = "none";
+    }
+
+    function saveEditPlan() {
+      const id = document.getElementById("editId").value;
+      const detalle = document.getElementById("editDetalle").value.trim();
+      const fecha = document.getElementById("editFecha").value;
+      const p = db.planes.find(x => x.id === id);
+      if (!p || isCumplida(p) || !detalle) return;
+
+      p.detalle = detalle;
+      p.fecha = fecha || "";
+      p.updatedAt = Date.now();
+      closeEditModal();
+      persist("edit_plan", { id, detalle, fecha });
+    }
+
+    function toggleMomentAccordion(id) {
+      openMoments[id] = !openMoments[id];
+      const body = document.getElementById("mbody-" + id);
+      const arrow = document.getElementById("marrow-" + id);
+      if (body) body.classList.toggle("open", openMoments[id]);
+      if (arrow) arrow.textContent = openMoments[id] ? "▲" : "▼";
+    }
+
+    async function uploadMomentMedia(planId, fileInput) {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const p = db.planes.find(x => x.id === planId);
+      if (!p) return;
+
+      const isVid = file.type.startsWith("video/");
+      let url = "";
+
+      if (CLOUD && PRESET) {
+        notify("Subiendo recuerdo...");
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("upload_preset", PRESET);
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/auto/upload`, {
+          method: "POST",
+          body: fd
+        });
+        const json = await res.json();
+        url = json.secure_url;
+      } else {
+        url = await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.readAsDataURL(file);
+        });
+      }
+
+      const nowM = Date.now();
+      if (!Array.isArray(p.media)) p.media = [];
+      p.media.unshift({
+        id: "m-" + nowM,
+        tipo: isVid ? "video" : "foto",
+        url,
+        subidoPor: currentUser,
+        fechaSubida: new Date().toLocaleDateString("es-PE"),
+        delGuapa: false,
+        delGuapo: false,
+        updatedAt: nowM
+      });
+      p.updatedAt = nowM;
+
+      openMoments[planId] = true;
+      fileInput.value = "";
+      persist("add_moment_media", { planId });
+    }
+
+    function requestDeleteMedia(planId, mediaId) {
+      const p = db.planes.find(x => x.id === planId);
+      if (!p || !Array.isArray(p.media)) return;
+      const m = p.media.find(x => x.id === mediaId);
+      if (!m) return;
+
+      if (currentUser === "Guapa") m.delGuapa = !m.delGuapa;
+      if (currentUser === "Guapo") m.delGuapo = !m.delGuapo;
+      m.updatedAt = Date.now();
+      p.updatedAt = m.updatedAt;
+
+      openMoments[planId] = true;
+
+      if (m.delGuapa && m.delGuapo) {
+        db.deletedIds[mediaId] = Date.now();
+        p.media = p.media.filter(x => x.id !== mediaId);
+        persist("delete_media", { planId, mediaId });
+      } else {
+        persist("approve_delete_media", { planId, mediaId, user: currentUser });
+      }
+    }
+
+    function addNota() {
+      const texto = document.getElementById("nTexto").value.trim();
+      if (!texto) return;
+      const ts = Date.now();
+      db.notas.unshift({ id: "n-" + ts, texto, autor: currentUser, updatedAt: ts });
+      document.getElementById("nTexto").value = "";
+      persist("add_nota", { texto });
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function getDeletePlanButtonHtml(p) {
+      if (!canDeletePlan(p)) return "";
+      const myDelApproved = currentUser === "Guapa" ? Boolean(p.delGuapa) : Boolean(p.delGuapo);
+      const otherDelApproved = currentUser === "Guapa" ? Boolean(p.delGuapo) : Boolean(p.delGuapa);
+
+      let delText = "Solicitar eliminar";
+      let delClass = "del-req-btn";
+      if (myDelApproved && !otherDelApproved) {
+        delText = "✓ Eliminar (esperando al otro)";
+        delClass = "del-req-btn waiting";
+      } else if (!myDelApproved && otherDelApproved) {
+        delText = "Aprobar eliminar";
+        delClass = "del-req-btn waiting";
+      }
+      return `<button class="small-btn ${delClass}" onclick="requestDeletePlan('${p.id}', event)">${delText}</button>`;
+    }
+
+    function render() {
+      calcDays();
+
+      // 1. Render Fechas y planes (SOLO actividades pendientes, NO cumplidas)
+      const pendientes = db.planes.filter(p => !isCumplida(p));
+      document.getElementById("planesCount").textContent = pendientes.length;
+
+      if (pendientes.length === 0) {
+        document.getElementById("planesList").innerHTML =
+          `<div style="color:var(--text-soft);font-size:0.9rem;padding:0.5rem;">No hay planes pendientes por ahora. ¡Agreguemos uno nuevo!</div>`;
+      } else {
+        document.getElementById("planesList").innerHTML = pendientes.map(p => {
+          const countApr = (p.aprobadoGuapa ? 1 : 0) + (p.aprobadoGuapo ? 1 : 0);
+
+          let stateClass = "state-pending";
+          let stateLabel = "Pendiente";
+          if (countApr === 1) {
+            stateClass = "state-half";
+            const quien = p.aprobadoGuapa ? "Guapa" : "Guapo";
+            stateLabel = `Falta aprobación (aprobó ${quien})`;
+          }
+
+          const myApproved = currentUser === "Guapa" ? p.aprobadoGuapa : p.aprobadoGuapo;
+
+          return `
+            <div class="plan-card ${stateClass}">
+              <div class="plan-info">
+                <div class="plan-title">${esc(p.detalle)}</div>
+                <div class="plan-meta">
+                  <span class="mono">${p.fecha ? "📅 " + esc(p.fecha) : "📅 Sin fecha definida"}</span>
+                  <span class="badge">${stateLabel}</span>
+                  ${canDeletePlan(p) && (p.delGuapa || p.delGuapo) && !(p.delGuapa && p.delGuapo) ? `
+                    <span class="badge">Eliminación: aprobó ${p.delGuapa ? "Guapa" : "Guapo"}</span>
+                  ` : ""}
+                </div>
+              </div>
+              <div class="plan-actions">
+                <button class="small-btn" onclick="openEditModal('${p.id}')">Editar</button>
+                <button class="small-btn approve-btn ${myApproved ? 'done' : ''}" onclick="toggleApprove('${p.id}')">
+                  ${myApproved ? "✓ Aprobado por ti" : "Aprobar cumplida"}
+                </button>
+                ${getDeletePlanButtonHtml(p)}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // 2. Render Momentos vividos (TODAS las actividades Cumplidas; no se eliminan, pero sus fotos/videos sí)
+      const cumplidos = db.planes.filter(isCumplida);
+      document.getElementById("momentosCount").textContent = cumplidos.length;
+
+      if (cumplidos.length === 0) {
+        document.getElementById("momentosList").innerHTML =
+          `<div style="color:var(--text-soft);font-size:0.9rem;padding:0.5rem;">Aún no hay planes marcados como Cumplidos por ambos.</div>`;
+      } else {
+        document.getElementById("momentosList").innerHTML = cumplidos.map(p => {
+          const isOpen = Boolean(openMoments[p.id]);
+          const mediaList = Array.isArray(p.media) ? p.media : [];
+          return `
+            <div class="moment-item">
+              <div class="moment-header" onclick="toggleMomentAccordion('${p.id}')">
+                <div>
+                  <div style="font-weight:700;font-size:0.98rem;">${esc(p.detalle)}</div>
+                  <div style="font-size:0.78rem;color:var(--text-soft);font-weight:600;display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;margin-top:0.15rem;">
+                    <span class="mono">${p.fecha || "Fecha libre"}</span> • ${mediaList.length} recuerdo(s)
+                  </div>
+                </div>
+                <div class="moment-header-right">
+                  <span id="marrow-${p.id}" style="font-weight:700;color:var(--coral-text);">${isOpen ? "▲" : "▼"}</span>
+                </div>
+              </div>
+              <div class="moment-body ${isOpen ? "open" : ""}" id="mbody-${p.id}">
+                <div class="upload-bar">
+                  <label class="file-label">
+                    📁 Subir foto o video
+                    <input type="file" accept="image/*,video/*" style="display:none;" onchange="uploadMomentMedia('${p.id}', this)" />
+                  </label>
+                  <label class="file-label cam">
+                    📷 Tomar foto con celular
+                    <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="uploadMomentMedia('${p.id}', this)" />
+                  </label>
+                </div>
+                <div class="gallery">
+                  ${mediaList.map(m => {
+                    const myMDel = currentUser === "Guapa" ? Boolean(m.delGuapa) : Boolean(m.delGuapo);
+                    const otherMDel = currentUser === "Guapa" ? Boolean(m.delGuapo) : Boolean(m.delGuapa);
+                    let mDelLabel = "Eliminar (ambos)";
+                    let mDelClass = "del-req-btn";
+                    if (myMDel && !otherMDel) {
+                      mDelLabel = "✓ Eliminar (esperando al otro)";
+                      mDelClass = "del-req-btn waiting";
+                    } else if (!myMDel && otherMDel) {
+                      mDelLabel = "Aprobar eliminar";
+                      mDelClass = "del-req-btn waiting";
+                    }
+
+                    return `
+                      <div class="media-card">
+                        ${m.tipo === "video"
+                          ? `<video src="${m.url}" controls playsinline preload="metadata"></video>`
+                          : `<img src="${m.url}" alt="Momento vivido" />`}
+                        <div class="media-cap">Subido por ${esc(m.subidoPor || "Nosotros")} • ${esc(m.fechaSubida || "")}</div>
+                        <div class="media-del-box">
+                          ${(m.delGuapa || m.delGuapo) && !(m.delGuapa && m.delGuapo) ? `
+                            <span style="font-size:0.73rem;color:var(--coral-text);font-weight:700;">Aprobó eliminar: ${m.delGuapa ? "Guapa" : "Guapo"}</span>
+                          ` : ""}
+                          <button class="small-btn ${mDelClass}" onclick="requestDeleteMedia('${p.id}', '${m.id}')">${mDelLabel}</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // 3. Render Nuestras cosas
+      document.getElementById("notasCount").textContent = db.notas.length;
+      document.getElementById("notasList").innerHTML = db.notas.map(n => `
+        <div class="note-item">
+          <div>
+            <div style="font-weight:600;">${esc(n.texto)}</div>
+            <div style="font-size:0.75rem;color:var(--text-soft);margin-top:0.2rem;">Por ${esc(n.autor || "Nosotros")}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.onload = () => {
+      render();
+      syncRemote();
+      if (API) setInterval(syncRemote, 5000);
+    };
+  </script>
+</body>
+</html>
