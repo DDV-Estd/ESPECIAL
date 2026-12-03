@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuestro Lugar Especial</title>
+  <title>Nuestro Lugar Especial • Betzy & Bryan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     :root {
       --bg: #FFF9FA;
@@ -34,7 +35,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Quicksand', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
     body {
@@ -43,9 +44,39 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
     }
 
     .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Corazones flotantes viajando por el fondo */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .heart-particle {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(232, 130, 148, 0.28);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-108vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Asegurar que todo el contenido quede por encima de los corazones */
+    .topbar, .wrap, footer {
+      position: relative;
+      z-index: 1;
+    }
 
     /* Barra superior */
     .topbar {
@@ -155,22 +186,55 @@
       background: var(--baby-pink-soft);
     }
 
-    /* Banner principal */
+    /* Banner principal con tipografía romántica editorial */
     .hero {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-top: 5px solid var(--baby-pink);
       border-radius: 18px;
-      padding: 1.5rem;
+      padding: 1.65rem 1.75rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
-      box-shadow: 0 6px 20px rgba(184, 107, 119, 0.07);
+      gap: 1.25rem;
+      box-shadow: 0 6px 20px rgba(184, 107, 119, 0.08);
     }
-    .hero h1 { font-size: 1.6rem; font-weight: 700; color: var(--text); }
-    .hero p { color: var(--text-soft); font-size: 0.92rem; margin-top: 0.25rem; font-weight: 600; }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .hero-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--baby-pink-deep);
+    }
+    .hero h1.couple-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    .hero h1.couple-title span.amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--baby-pink-deep);
+      font-weight: 600;
+    }
+    .hero p.romantic-quote {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--baby-pink-deep);
+      margin-top: 0.2rem;
+      line-height: 1.2;
+    }
 
     .days-box {
       position: relative;
@@ -246,6 +310,132 @@
     .days-box .num { font-size: 1.6rem; font-weight: 700; color: var(--baby-pink-deep); display: block; }
     .days-box .lbl { font-size: 0.76rem; color: var(--text-soft); font-weight: 600; }
 
+    /* CÁPSULA DE 3 CARTAS RECORDATORIOS */
+    .letters-section {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 4px 16px rgba(184, 107, 119, 0.05);
+    }
+    .letters-head {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .letters-head i {
+      color: var(--baby-pink-deep);
+      font-size: 1.1rem;
+    }
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+    .letter-btn {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .letter-btn:hover {
+      transform: translateY(-3px);
+      background: #FFFFFF;
+      border-color: var(--baby-pink-deep);
+      box-shadow: 0 8px 18px rgba(184, 107, 119, 0.14);
+    }
+    .letter-btn i {
+      color: var(--baby-pink-deep);
+      font-size: 1.15rem;
+      margin-bottom: 0.15rem;
+    }
+    .letter-btn strong {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .letter-btn span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    /* Modal de Carta Romántica */
+    .letter-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 53, 61, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10002;
+      padding: 1rem;
+    }
+    .letter-paper {
+      background: #FFFDFB;
+      border: 1.5px solid var(--baby-pink);
+      border-radius: 22px;
+      max-width: 470px;
+      width: 100%;
+      padding: 1.9rem;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(74, 53, 61, 0.22);
+      animation: popLetter 0.22s ease;
+    }
+    @keyframes popLetter {
+      from { transform: scale(0.93); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .letter-paper h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--baby-pink-deep);
+      margin-bottom: 0.75rem;
+      padding-right: 1.5rem;
+    }
+    .letter-paper p.letter-body {
+      line-height: 1.7;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .letter-paper p.letter-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--baby-pink-deep);
+      margin-top: 1.15rem;
+      text-align: right;
+    }
+    .close-letter-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      line-height: 1;
+    }
+    .close-letter-btn:hover {
+      color: var(--baby-pink-deep);
+    }
+
     /* Pestañas con tamaño fijo y consistente */
     .tabs {
       display: flex;
@@ -281,7 +471,8 @@
 
     /* Paneles y formularios */
     .panel {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 1.35rem;
@@ -295,7 +486,28 @@
       gap: 0.5rem;
       flex-wrap: wrap;
     }
-    .panel-title { font-size: 1.12rem; font-weight: 700; color: var(--text); }
+    .panel-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .panel-title-romantic {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      line-height: 1.2;
+    }
+    .panel-title-romantic i {
+      color: #E11D48;
+      font-size: 1.2rem;
+    }
     .row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
 
     input, select, button {
@@ -312,7 +524,6 @@
       border-color: var(--baby-pink-deep);
     }
     input[type="text"], input[type="password"] { flex: 1.8; min-width: 240px; }
-    #pEstadoInicial { max-width: 155px; }
 
     button.primary {
       background: var(--baby-pink);
@@ -361,18 +572,24 @@
     }
 
     /* Listas y tarjetas de estado */
-    .list { display: grid; gap: 0.7rem; }
+    .list { display: grid; gap: 0.75rem; }
 
     .plan-card {
       border-radius: 14px;
       padding: 0.9rem 1.05rem;
       display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      border: 1.5px solid var(--mint-border);
+      transition: all 0.2s ease;
+    }
+    .plan-top-row {
+      display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.75rem;
-      border: 1.5px solid var(--mint-border);
-      transition: all 0.2s ease;
+      width: 100%;
     }
     /* 0 aprobaciones: Turquesa Menta */
     .plan-card.state-pending {
@@ -389,6 +606,19 @@
     .plan-title { font-weight: 700; font-size: 0.98rem; color: var(--text); }
     .plan-meta { font-size: 0.8rem; color: var(--text-soft); font-weight: 600; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
     .plan-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+
+    /* Panel desplegable de fotos/videos en Fechas y Planes */
+    .plan-media-drawer {
+      display: none;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(74, 53, 61, 0.14);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+    .plan-media-drawer.open {
+      display: block;
+    }
 
     .badge {
       font-size: 0.75rem;
@@ -499,6 +729,15 @@
       flex-direction: column;
       gap: 0.3rem;
     }
+    .media-locked-tag {
+      padding: 0 0.75rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--coral-text);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
 
     /* Notas */
     .note-item {
@@ -563,6 +802,9 @@
 </head>
 <body>
 
+  <!-- FONDO DE CORAZONES VIAJANDO -->
+  <div class="floating-hearts" id="heartsContainer"></div>
+
   <!-- ACCESO PRIVADO (GUAPA / GUAPO) -->
   <div id="lockScreen">
     <form class="lock-card" onsubmit="handleUnlock(event)">
@@ -587,6 +829,16 @@
       <button type="submit" class="primary">Entrar a nuestro lugar</button>
       <div id="lockErr" style="color:var(--baby-pink-deep);font-size:0.84rem;font-weight:700;"></div>
     </form>
+  </div>
+
+  <!-- MODAL DE CARTA ROMÁNTICA -->
+  <div class="letter-modal-overlay" id="letterModal" onclick="closeLetter()">
+    <div class="letter-paper" onclick="event.stopPropagation()">
+      <button type="button" class="close-letter-btn" onclick="closeLetter()">&times;</button>
+      <h3 id="letterModalTitle">Título</h3>
+      <p class="letter-body" id="letterModalBody">Contenido</p>
+      <p class="letter-sign">Con todo mi amor, Bryan ♥</p>
+    </div>
   </div>
 
   <!-- MODAL EDITAR ACTIVIDAD PENDIENTE -->
@@ -617,9 +869,10 @@
 
   <div class="wrap">
     <section class="hero">
-      <div>
-        <h1>Nuestro Lugar Especial</h1>
-        <p>Un lugar especial solo para nosotros • Fechas, planes y recuerdos</p>
+      <div class="hero-left">
+        <span class="hero-tag">♥ Nuestro Lugar Especial</span>
+        <h1 class="couple-title">Betzy <span class="amp">&amp;</span> Bryan</h1>
+        <p class="romantic-quote">"Cada día a tu lado es mi lugar favorito en el mundo."</p>
       </div>
       <div class="days-box">
         <div class="hug-msg" id="hugMsg">Siempre juntos ♥</div>
@@ -649,6 +902,30 @@
       </div>
     </section>
 
+    <!-- 3 CARTAS RECORDATORIOS (ARRIBA DE FECHAS Y PLANES) -->
+    <section class="letters-section">
+      <div class="letters-head">
+        <i class="fa-regular fa-envelope-open"></i> Cartas y recordatorios para ti
+      </div>
+      <div class="letters-grid">
+        <div class="letter-btn" onclick="openLetter('extrañar')">
+          <i class="fa-solid fa-moon"></i>
+          <strong>Abre cuando me extrañes</strong>
+          <span>Un recordatorio de cuánto te pienso</span>
+        </div>
+        <div class="letter-btn" onclick="openLetter('dia_dificil')">
+          <i class="fa-solid fa-sun"></i>
+          <strong>Abre en un día difícil</strong>
+          <span>Para abrazarte a la distancia</span>
+        </div>
+        <div class="letter-btn" onclick="openLetter('sonreir')">
+          <i class="fa-solid fa-sparkles"></i>
+          <strong>Abre cuando quieras sonreír</strong>
+          <span>Mis cosas favoritas de ti</span>
+        </div>
+      </div>
+    </section>
+
     <!-- BOTONES DE NAVEGACIÓN -->
     <div class="tabs">
       <button class="tab-btn active" data-tab="fechas" onclick="switchTab('fechas', this)">Fechas y planes</button>
@@ -656,35 +933,35 @@
       <button class="tab-btn" data-tab="notas" onclick="switchTab('notas', this)">Nuestras cosas</button>
     </div>
 
-    <!-- 1. FECHAS Y PLANES (SOLO PENDIENTES O EN PROCESO DE APROBACIÓN) -->
+    <!-- 1. FECHAS Y PLANES (PERMITE SUBIR FOTOS/VIDEOS Y ELIMINAR CON APROBACIÓN DE AMBOS) -->
     <section class="panel tab-sec" id="sec-fechas">
       <div class="panel-head">
-        <div class="panel-title">Fechas y planes</div>
+        <div class="panel-title-romantic">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> ¿Qué hacemos en nuestra próxima cita?
+        </div>
         <span class="badge mono" id="planesCount">0</span>
       </div>
       <div class="row">
         <input type="text" id="pDetalle" placeholder="Detalla la actividad o plan juntos..." />
         <input type="date" id="pFecha" title="Fecha opcional" />
-        <select id="pEstadoInicial">
-          <option value="Pendiente">Pendiente</option>
-          <option value="Cumplida">Cumplida</option>
-        </select>
         <button class="primary" onclick="addPlan()">Agregar</button>
       </div>
       <div style="font-size:0.8rem;color:var(--text-soft);margin-bottom:0.9rem;font-weight:600;">
-        * La fecha es opcional.
+        • La fecha es opcional. Puedes adjuntar fotos o videos desde aquí; al pasar a Momentos vividos quedarán protegidos para siempre.
       </div>
       <div class="list" id="planesList"></div>
     </section>
 
-    <!-- 2. MOMENTOS VIVIDOS (SOLO ACTIVIDADES CUMPLIDAS EN ACORDEÓN) -->
+    <!-- 2. MOMENTOS VIVIDOS (SOLO ACTIVIDADES CUMPLIDAS EN ACORDEÓN; ARCHIVOS PROTEGIDOS SIN OPCIÓN DE BORRAR) -->
     <section class="panel tab-sec hidden" id="sec-momentos">
       <div class="panel-head">
-        <div class="panel-title">Momentos vividos</div>
+        <div class="panel-title-romantic">
+          <i class="fa-solid fa-heart"></i> Hecha un vistazo a los maravillosos momentos que vivimos juntos
+        </div>
         <span class="badge mono" id="momentosCount">0</span>
       </div>
       <p style="font-size:0.86rem;color:var(--text-soft);margin-bottom:1rem;font-weight:600;">
-        Toca cualquier actividad cumplida para desplegar sus fotos y videos o capturar uno nuevo.
+        Toca cualquier actividad cumplida para desplegar sus fotos y videos o capturar uno nuevo. Los recuerdos aquí guardados ya no se pueden eliminar.
       </p>
       <div class="list" id="momentosList"></div>
     </section>
@@ -704,10 +981,53 @@
   </div>
 
   <footer>
-    Nuestro Lugar Especial • Un lugar especial solo para nosotros
+    Nuestro Lugar Especial • Betzy &amp; Bryan
   </footer>
 
   <script>
+    // Generar corazones viajando por el fondo
+    (function initFloatingHearts() {
+      const container = document.getElementById("heartsContainer");
+      if (!container) return;
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("span");
+        heart.className = "heart-particle";
+        heart.textContent = "♥";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 16 + 12) + "px";
+        heart.style.animationDuration = (Math.random() * 12 + 10) + "s";
+        heart.style.animationDelay = (Math.random() * 10) + "s";
+        container.appendChild(heart);
+      }
+    })();
+
+    // Cartas interactivas
+    const LETTERS = {
+      extrañar: {
+        title: "Cuando sientas que estoy lejos...",
+        body: "Cierra los ojos un segundo y recuerda nuestra última risa juntos. No importa qué tan ocupado esté el día, siempre hay un pedacito de mi mente pensando en ti y contando las horas para volver a verte."
+      },
+      dia_dificil: {
+        title: "Respira profundo, mi amor",
+        body: "Sé que hoy las cosas pesaron un poco más de lo normal, pero quiero que recuerdes lo increíble y capaz que eres. Aquí estoy yo, siempre en tu equipo, listo para escucharte y consentirte."
+      },
+      sonreir: {
+        title: "Razones por las que me encantas",
+        body: "Me encanta cómo te brillan los ojos cuando hablas de algo que te apasiona, tu risa contagiosa y la paz que siento cada vez que nos abrazamos. Eres mi mejor casualidad."
+      }
+    };
+
+    function openLetter(key) {
+      if (!LETTERS[key]) return;
+      document.getElementById("letterModalTitle").innerText = LETTERS[key].title;
+      document.getElementById("letterModalBody").innerText = LETTERS[key].body;
+      document.getElementById("letterModal").style.display = "flex";
+    }
+
+    function closeLetter() {
+      document.getElementById("letterModal").style.display = "none";
+    }
+
     const CREDENTIALS = {
       "Guapa": "Tequieromucho",
       "Guapo": "Chikiguapo"
@@ -721,6 +1041,7 @@
 
     let currentUser = sessionStorage.getItem("nle_user") || "";
     let openMoments = {};
+    let openPlanMedia = {};
     let isSyncingPost = false;
     let lastLocalWrite = 0;
 
@@ -934,7 +1255,6 @@
     function addPlan() {
       const detalle = document.getElementById("pDetalle").value.trim();
       const fecha = document.getElementById("pFecha").value;
-      const estadoIni = document.getElementById("pEstadoInicial").value;
       if (!detalle) return;
 
       const ts = Date.now();
@@ -942,8 +1262,8 @@
         id: "p-" + ts,
         detalle,
         fecha: fecha || "",
-        aprobadoGuapa: estadoIni === "Cumplida" && currentUser === "Guapa",
-        aprobadoGuapo: estadoIni === "Cumplida" && currentUser === "Guapo",
+        aprobadoGuapa: false,
+        aprobadoGuapo: false,
         delGuapa: false,
         delGuapo: false,
         creadoPor: currentUser,
@@ -954,7 +1274,6 @@
       db.planes.unshift(nuevo);
       document.getElementById("pDetalle").value = "";
       document.getElementById("pFecha").value = "";
-      document.getElementById("pEstadoInicial").value = "Pendiente";
       persist("add_plan", nuevo);
     }
 
@@ -1014,6 +1333,12 @@
       persist("edit_plan", { id, detalle, fecha });
     }
 
+    function togglePlanMediaDrawer(id) {
+      openPlanMedia[id] = !openPlanMedia[id];
+      const drawer = document.getElementById("pmedia-" + id);
+      if (drawer) drawer.classList.toggle("open", openPlanMedia[id]);
+    }
+
     function toggleMomentAccordion(id) {
       openMoments[id] = !openMoments[id];
       const body = document.getElementById("mbody-" + id);
@@ -1064,14 +1389,19 @@
       });
       p.updatedAt = nowM;
 
-      openMoments[planId] = true;
+      if (isCumplida(p)) {
+        openMoments[planId] = true;
+      } else {
+        openPlanMedia[planId] = true;
+      }
       fileInput.value = "";
       persist("add_moment_media", { planId });
     }
 
+    // Solo permite eliminar archivos mientras la actividad esté en Fechas y Planes (NO cumplida)
     function requestDeleteMedia(planId, mediaId) {
       const p = db.planes.find(x => x.id === planId);
-      if (!p || !Array.isArray(p.media)) return;
+      if (!p || isCumplida(p) || !Array.isArray(p.media)) return;
       const m = p.media.find(x => x.id === mediaId);
       if (!m) return;
 
@@ -1080,7 +1410,7 @@
       m.updatedAt = Date.now();
       p.updatedAt = m.updatedAt;
 
-      openMoments[planId] = true;
+      openPlanMedia[planId] = true;
 
       if (m.delGuapa && m.delGuapo) {
         db.deletedIds[mediaId] = Date.now();
@@ -1126,7 +1456,7 @@
     function render() {
       calcDays();
 
-      // 1. Render Fechas y planes (SOLO actividades pendientes, NO cumplidas)
+      // 1. Render Fechas y planes (SOLO actividades pendientes, CON subida y borrado dual de fotos/videos)
       const pendientes = db.planes.filter(p => !isCumplida(p));
       document.getElementById("planesCount").textContent = pendientes.length;
 
@@ -1146,32 +1476,84 @@
           }
 
           const myApproved = currentUser === "Guapa" ? p.aprobadoGuapa : p.aprobadoGuapo;
+          const mediaList = Array.isArray(p.media) ? p.media : [];
+          const isDrawerOpen = Boolean(openPlanMedia[p.id]);
 
           return `
             <div class="plan-card ${stateClass}">
-              <div class="plan-info">
-                <div class="plan-title">${esc(p.detalle)}</div>
-                <div class="plan-meta">
-                  <span class="mono">${p.fecha ? "📅 " + esc(p.fecha) : "📅 Sin fecha definida"}</span>
-                  <span class="badge">${stateLabel}</span>
-                  ${canDeletePlan(p) && (p.delGuapa || p.delGuapo) && !(p.delGuapa && p.delGuapo) ? `
-                    <span class="badge">Eliminación: aprobó ${p.delGuapa ? "Guapa" : "Guapo"}</span>
-                  ` : ""}
+              <div class="plan-top-row">
+                <div class="plan-info">
+                  <div class="plan-title">${esc(p.detalle)}</div>
+                  <div class="plan-meta">
+                    <span class="mono">${p.fecha ? "📅 " + esc(p.fecha) : "📅 Sin fecha definida"}</span>
+                    <span class="badge">${stateLabel}</span>
+                    ${canDeletePlan(p) && (p.delGuapa || p.delGuapo) && !(p.delGuapa && p.delGuapo) ? `
+                      <span class="badge">Eliminación: aprobó ${p.delGuapa ? "Guapa" : "Guapo"}</span>
+                    ` : ""}
+                  </div>
+                </div>
+                <div class="plan-actions">
+                  <button class="small-btn" onclick="togglePlanMediaDrawer('${p.id}')">
+                    📷 Fotos/Videos (${mediaList.length}) ${isDrawerOpen ? "▲" : "▼"}
+                  </button>
+                  <button class="small-btn" onclick="openEditModal('${p.id}')">Editar</button>
+                  <button class="small-btn approve-btn ${myApproved ? 'done' : ''}" onclick="toggleApprove('${p.id}')">
+                    ${myApproved ? "✓ Aprobado por ti" : "Aprobar cumplida"}
+                  </button>
+                  ${getDeletePlanButtonHtml(p)}
                 </div>
               </div>
-              <div class="plan-actions">
-                <button class="small-btn" onclick="openEditModal('${p.id}')">Editar</button>
-                <button class="small-btn approve-btn ${myApproved ? 'done' : ''}" onclick="toggleApprove('${p.id}')">
-                  ${myApproved ? "✓ Aprobado por ti" : "Aprobar cumplida"}
-                </button>
-                ${getDeletePlanButtonHtml(p)}
+
+              <div class="plan-media-drawer ${isDrawerOpen ? "open" : ""}" id="pmedia-${p.id}">
+                <div class="upload-bar">
+                  <label class="file-label">
+                    📁 Subir foto o video
+                    <input type="file" accept="image/*,video/*" style="display:none;" onchange="uploadMomentMedia('${p.id}', this)" />
+                  </label>
+                  <label class="file-label cam">
+                    📷 Tomar foto con celular
+                    <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="uploadMomentMedia('${p.id}', this)" />
+                  </label>
+                </div>
+                ${mediaList.length === 0
+                  ? `<div style="font-size:0.82rem;color:var(--text-soft);font-weight:600;">Aún no hay fotos o videos adjuntos en este plan.</div>`
+                  : `<div class="gallery">
+                      ${mediaList.map(m => {
+                        const myMDel = currentUser === "Guapa" ? Boolean(m.delGuapa) : Boolean(m.delGuapo);
+                        const otherMDel = currentUser === "Guapa" ? Boolean(m.delGuapo) : Boolean(m.delGuapa);
+                        let mDelLabel = "Eliminar (ambos)";
+                        let mDelClass = "del-req-btn";
+                        if (myMDel && !otherMDel) {
+                          mDelLabel = "✓ Eliminar (esperando al otro)";
+                          mDelClass = "del-req-btn waiting";
+                        } else if (!myMDel && otherMDel) {
+                          mDelLabel = "Aprobar eliminar";
+                          mDelClass = "del-req-btn waiting";
+                        }
+
+                        return `
+                          <div class="media-card">
+                            ${m.tipo === "video"
+                              ? `<video src="${m.url}" controls playsinline preload="metadata"></video>`
+                              : `<img src="${m.url}" alt="Recuerdo del plan" />`}
+                            <div class="media-cap">Subido por ${esc(m.subidoPor || "Nosotros")} • ${esc(m.fechaSubida || "")}</div>
+                            <div class="media-del-box">
+                              ${(m.delGuapa || m.delGuapo) && !(m.delGuapa && m.delGuapo) ? `
+                                <span style="font-size:0.73rem;color:var(--coral-text);font-weight:700;">Aprobó eliminar: ${m.delGuapa ? "Guapa" : "Guapo"}</span>
+                              ` : ""}
+                              <button class="small-btn ${mDelClass}" onclick="requestDeleteMedia('${p.id}', '${m.id}')">${mDelLabel}</button>
+                            </div>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>`}
               </div>
             </div>
           `;
         }).join("");
       }
 
-      // 2. Render Momentos vividos (TODAS las actividades Cumplidas; no se eliminan, pero sus fotos/videos sí)
+      // 2. Render Momentos vividos (TODAS las actividades Cumplidas; se pueden subir más fotos/videos pero NINGUNO se puede eliminar)
       const cumplidos = db.planes.filter(isCumplida);
       document.getElementById("momentosCount").textContent = cumplidos.length;
 
@@ -1207,34 +1589,15 @@
                   </label>
                 </div>
                 <div class="gallery">
-                  ${mediaList.map(m => {
-                    const myMDel = currentUser === "Guapa" ? Boolean(m.delGuapa) : Boolean(m.delGuapo);
-                    const otherMDel = currentUser === "Guapa" ? Boolean(m.delGuapo) : Boolean(m.delGuapa);
-                    let mDelLabel = "Eliminar (ambos)";
-                    let mDelClass = "del-req-btn";
-                    if (myMDel && !otherMDel) {
-                      mDelLabel = "✓ Eliminar (esperando al otro)";
-                      mDelClass = "del-req-btn waiting";
-                    } else if (!myMDel && otherMDel) {
-                      mDelLabel = "Aprobar eliminar";
-                      mDelClass = "del-req-btn waiting";
-                    }
-
-                    return `
-                      <div class="media-card">
-                        ${m.tipo === "video"
-                          ? `<video src="${m.url}" controls playsinline preload="metadata"></video>`
-                          : `<img src="${m.url}" alt="Momento vivido" />`}
-                        <div class="media-cap">Subido por ${esc(m.subidoPor || "Nosotros")} • ${esc(m.fechaSubida || "")}</div>
-                        <div class="media-del-box">
-                          ${(m.delGuapa || m.delGuapo) && !(m.delGuapa && m.delGuapo) ? `
-                            <span style="font-size:0.73rem;color:var(--coral-text);font-weight:700;">Aprobó eliminar: ${m.delGuapa ? "Guapa" : "Guapo"}</span>
-                          ` : ""}
-                          <button class="small-btn ${mDelClass}" onclick="requestDeleteMedia('${p.id}', '${m.id}')">${mDelLabel}</button>
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
+                  ${mediaList.map(m => `
+                    <div class="media-card">
+                      ${m.tipo === "video"
+                        ? `<video src="${m.url}" controls playsinline preload="metadata"></video>`
+                        : `<img src="${m.url}" alt="Momento vivido" />`}
+                      <div class="media-cap">Subido por ${esc(m.subidoPor || "Nosotros")} • ${esc(m.fechaSubida || "")}</div>
+                      <div class="media-locked-tag">🔒 Recuerdo protegido</div>
+                    </div>
+                  `).join("")}
                 </div>
               </div>
             </div>
